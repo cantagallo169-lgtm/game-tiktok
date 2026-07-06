@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Ví Xu</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        
+        body { background-color: #ffffff; overscroll-behavior-y: none; -webkit-font-smoothing: antialiased; }
+        
+        .app-container { width: 100%; min-height: 100vh; display: flex; flex-direction: column; background-color: #ffffff; }
+
+        .tiktok-header { display: flex; align-items: center; justify-content: space-between; padding: 15px; gap: 10px; margin-top: 5px; }
+        .tiktok-logo { width: 28px; height: 28px; background: url('https://img.icons8.com/color/96/tiktok.png') no-repeat center/contain; }
+        .search-bar { flex: 1; display: flex; align-items: center; background-color: #f1f1f2; padding: 8px 12px; border-radius: 20px; font-size: 13px; color: #8a8b91; gap: 6px; }
+        .search-icon { width: 14px; height: 14px; opacity: 0.5; }
+        .header-icons { display: flex; gap: 15px; align-items: center; }
+        .icon-mail { width: 22px; height: 22px; background: url('https://img.icons8.com/material-outlined/48/mail.png') no-repeat center/contain; }
+        .icon-profile { width: 22px; height: 22px; background: url('https://img.icons8.com/material-outlined/48/user-male-circle.png') no-repeat center/contain; }
+
+        .tab-menu { display: flex; justify-content: space-around; align-items: center; padding: 10px 10px 15px; border-bottom: 1px solid #f1f1f2; font-size: 15px; font-weight: 700; color: #161823; }
+        .tab-item.active { color: #fe2c55; background-color: #fe2c55; color: white; padding: 6px 14px; border-radius: 20px; font-size: 14px; display: flex; align-items: center; gap: 4px; }
+        .wallet-icon-tab { width: 14px; height: 14px; filter: brightness(0) invert(1); }
+
+        .main-content { padding: 20px 15px; flex: 1; background-color: #ffffff; }
+        .wallet-card { background-color: #252525; border-radius: 24px; padding: 25px 20px; color: #ffffff; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15); position: relative; }
+        
+        .wallet-title { font-size: 20px; font-weight: 700; margin-bottom: 10px; color: #ffffff; }
+        .balance-container { display: flex; align-items: center; gap: 10px; margin-bottom: 30px; }
+        .coin-icon { width: 34px; height: 34px; background: url('https://img.icons8.com/emoji/96/money-bag-emoji.png') no-repeat center/contain; }
+        .balance-amount { font-size: 32px; font-weight: 800; color: #f1c40f; letter-spacing: 0.5px; text-shadow: 0 0 10px rgba(241, 196, 15, 0.3); }
+        .balance-unit { font-size: 16px; color: #ffffff; font-weight: 400; margin-left: 5px; }
+
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 14px; color: #b0b0b0; margin-bottom: 8px; font-weight: 500; }
+        .input-group input { width: 100%; background-color: #e0e0e0; border: none; padding: 16px; border-radius: 20px; color: #121212; font-size: 16px; font-weight: 500; outline: none; -webkit-appearance: none; }
+        .input-group input::placeholder { color: #757575; font-weight: 400; }
+
+        /* Đảm bảo nút nhận diện cảm ứng tốt nhất trên iOS */
+        .btn-submit { width: 100%; background-color: #fe2c55; color: #ffffff; border: none; padding: 16px; border-radius: 20px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+        .btn-submit:active { background-color: #e11d43; transform: scale(0.98); }
+
+        #thongBao { text-align: center; margin-top: 20px; font-size: 15px; font-weight: 600; min-height: 22px; transition: 0.3s; }
+        .success { color: #2ecc71; }
+        .error { color: #e74c3c; }
+    </style>
+</head>
+<body ontouchstart=""> <div class="app-container">
+        <div class="tiktok-header">
+            <div class="tiktok-logo"></div>
+            <div class="search-bar">
+                <img class="search-icon" src="https://img.icons8.com/ios-filled/50/search--v1.png" alt="search">
+                <span>Tìm kiếm @username hoặc ID...</span>
+            </div>
+            <div class="header-icons">
+                <div class="icon-mail"></div>
+                <div class="icon-profile"></div>
+            </div>
+        </div>
+
+        <div class="tab-menu">
+            <div class="tab-item">Dành cho bạn</div>
+            <div class="tab-item">Đang theo dõi</div>
+            <div class="tab-item active">
+                <img class="wallet-icon-tab" src="https://img.icons8.com/material-rounded/24/wallet.png" alt="wallet">
+                Ví của tôi
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="wallet-card">
+                <div class="wallet-title">Ví Xu Của Bạn:</div>
+                <div class="balance-container">
+                    <div class="coin-icon"></div>
+                    <div class="balance-amount"><span id="soDu">999,999,999</span><span class="balance-unit">Xu</span></div>
+                </div>
+
+                <div class="input-group">
+                    <label>ID TikTok người nhận:</label>
+                    <input type="text" id="tenNguoiNhan" placeholder="@nhap_ten_tiktok" autocorrect="off" autocapitalize="none">
+                </div>
+
+                <div class="input-group">
+                    <label>Số xu muốn gửi:</label>
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" id="soXu" placeholder="Nhập số xu bất kỳ">
+                </div>
+
+                <button type="button" class="btn-submit" onclick="guiXu()">Gửi Xu Ngay</button>
+                
+                <p id="thongBao"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Khai báo biến toàn cục
+        let soDuHienTai = 999999999; 
+
+        // Hàm được gọi trực tiếp từ nút bấm
+        function guiXu() {
+            // Ép đóng bàn phím ảo ngay lập tức
+            if (document.activeElement) {
+                document.activeElement.blur(); 
+            }
+
+            let inputTen = document.getElementById("tenNguoiNhan");
+            let inputXu = document.getElementById("soXu");
+            let thongBao = document.getElementById("thongBao");
+            let soDuDisplay = document.getElementById("soDu");
+
+            let ten = inputTen.value.trim();
+            let xuInput = inputXu.value.trim();
+
+            // Xử lý lỗi nếu người dùng không nhập gì vào ô số xu
+            if (!xuInput) {
+                thongBao.className = "error";
+                thongBao.innerText = "❌ Vui lòng nhập số xu!";
+                return;
+            }
+            
+            // Lọc bỏ mọi ký tự không phải là số
+            let xu = parseInt(xuInput.replace(/[^0-9]/g, ''), 10);
+
+            // Kiểm tra tính hợp lệ
+            if (ten === "") {
+                thongBao.className = "error";
+                thongBao.innerText = "❌ Vui lòng nhập ID người nhận!";
+                return;
+            }
+            
+            if (isNaN(xu) || xu <= 0) {
+                thongBao.className = "error";
+                thongBao.innerText = "❌ Số xu không hợp lệ!";
+                return;
+            }
+
+            if (xu > soDuHienTai) {
+                thongBao.className = "error";
+                thongBao.innerText = "❌ Số dư của bạn không đủ!";
+                return;
+            }
+
+            // Thực hiện trừ xu và cập nhật
+            soDuHienTai -= xu; 
+            soDuDisplay.innerText = soDuHienTai.toLocaleString('vi-VN');
+            
+            thongBao.className = "success";
+            thongBao.innerText = "🎉 Đã chuyển " + xu.toLocaleString('vi-VN') + " xu cho " + ten;
+            
+            // Reset ô nhập xu
+            inputXu.value = "";
+        }
+    </script>
+
+</body>
+</html>
